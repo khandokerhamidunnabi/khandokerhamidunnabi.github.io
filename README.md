@@ -10,7 +10,7 @@ It is one static page in HTML, CSS and a little JavaScript, with no frameworks a
 |---|---|
 | `index.html` | The whole page |
 | `Khandoker_Hamidun_Nabi_Portfolio.pdf` | The same portfolio as a four-page PDF |
-| `portrait.jpg`, `preview.jpg`, `favicon.svg` | Photo, link preview and browser tab icon |
+| `portrait.jpg`, `cue-in-goal.jpg`, `preview.jpg`, `favicon.svg` | Photo, game picture, link preview and browser tab icon |
 | `schibsted-grotesk.woff2` | The typeface |
 
 ## Links for different roles

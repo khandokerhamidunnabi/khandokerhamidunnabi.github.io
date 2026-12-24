@@ -123,6 +123,8 @@ h1{font-size:clamp(36px,4.7vw,62px);font-weight:700;letter-spacing:-.025em;line-
 .work .org{margin-top:6px}
 .work>dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px 20px;margin-top:18px}
 .work dt{font-weight:600;color:var(--head)}
+.play{display:block;margin-top:24px;border-radius:12px;overflow:hidden}
+.play img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
 .chart{margin:24px 0 0;padding:24px clamp(18px,3vw,30px) 22px;border-radius:12px;background:var(--stone)}
 .chart figcaption{font-weight:700;font-size:18px;line-height:1.35}
 .chart .m{display:grid;grid-template-columns:138px minmax(0,1fr);gap:4px 16px;align-items:center;margin-top:16px}
@@ -191,6 +193,18 @@ h1{font-size:clamp(36px,4.7vw,62px);font-weight:700;letter-spacing:-.025em;line-
         <dt>Tools</dt><dd>Python, PyTorch, scikit-learn, Hugging Face Datasets, CUDA, Matplotlib</dd>
         <dt>Result</dt><dd>Trained models that group data without using any labels, with plots that show the groups they found.</dd>
       </dl>
+    </article>
+    <article class="work" id="cue-in-goal">
+      <p class="kind">Browser game, December 2026</p>
+      <h3>Cue in Goal: 3D Free-Kick Game</h3>
+      <dl>
+        <dt>Problem</dt><dd>A free-kick game has to be simple enough to play with one finger, and stay a fair challenge as the player gets better.</dd>
+        <dt>My part</dt><dd>Directed and play-tested the game, and caught two difficulty problems that automated tests had missed.</dd>
+        <dt>Tools</dt><dd>JavaScript, Three.js, Claude AI</dd>
+        <dt>Result</dt><dd>A browser game with touch, mouse and keyboard controls, and goalkeepers that adjust to each player.</dd>
+        <dt>Links</dt><dd><a href="https://khandokerhamidunnabi.github.io/cue-in-goal/">Play the game</a> or <a href="https://github.com/khandokerhamidunnabi/cue-in-goal">see it on GitHub</a></dd>
+      </dl>
+      <a class="play" href="https://khandokerhamidunnabi.github.io/cue-in-goal/"><img src="cue-in-goal.jpg" width="1600" height="800" loading="lazy" alt="Play Cue in Goal: a free kick about to be bent round the wall along a drawn curve, with the goalkeeper waiting."></a>
     </article>
   </div>
 </section>
@@ -264,7 +278,7 @@ const $=i=>document.getElementById(i);
 const models=[["Llama 3.1 8B",69,44],["DeepSeek-R1 14B",66,33],["Qwen3 8B",61,39],["Gemma 3 12B",58,64],["Mistral 7B",55,36]];
 $("bars").innerHTML=models.map(([n,a,t],i)=>`<div class="m"><b>${n}</b><div><div class="bar"><i style="width:${a*.78}%"></i>${a}%${i?"":" right answer"}</div><div class="bar t"><i style="width:${t*.78}%"></i>${t}%${i?"":" right type named"}</div></div></div>`).join("");
 // Three orders for the same work. A link ending in #ai or #analyst opens with that order, and #ai also puts projects before experience.
-const order={software:["debugging","eaters-digest","thesis","clustering"],ai:["thesis","debugging","clustering","eaters-digest"],analyst:["thesis","eaters-digest","debugging","clustering"]};
+const order={software:["debugging","eaters-digest","thesis","clustering","cue-in-goal"],ai:["thesis","debugging","clustering","eaters-digest","cue-in-goal"],analyst:["thesis","eaters-digest","debugging","clustering","cue-in-goal"]};
 const show=v=>{order[v].forEach(id=>$("works").append($(id)));document.querySelectorAll(".pick button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))};
 document.querySelectorAll(".pick button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.v)));
 const go=()=>{const v=location.hash.slice(1);if(v==="ai"){show(v);$("main").insertBefore($("projects"),$("experience"))}else if(v==="analyst"||v==="software"){show(v);$("main").insertBefore($("experience"),$("projects"))}};
